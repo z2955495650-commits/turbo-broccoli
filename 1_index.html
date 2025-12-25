@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>整蛊老白解压乐园</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Mochiy+Pop+One&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --teacher-color: #4A6572;
+            --student-color: #FF6B8B;
+            --accent-color: #FFD166;
+            --danger-color: #EF476F;
+            --success-color: #06D6A0;
+            --bg-gradient: linear-gradient(135deg, #FFCCD5 0%, #E8F4FF 50%, #FFF3CD 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--bg-gradient);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Comic Neue', cursive;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* 头部 */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(255, 107, 139, 0.3);
+            border: 5px solid var(--student-color);
+        }
+        
+        h1 {
+            font-family: 'Mochiy Pop One', sans-serif;
+            color: var(--student-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 0 var(--accent-color);
+        }
+        
+        .subtitle {
+            color: var(--danger-color);
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+        
+        /* 老白状态区 */
+        .teacher-status {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(74, 101, 114, 0.3);
+            border: 5px solid var(--teacher-color);
+            text-align: center;
+        }
+        
+        .status-title {
+            font-family: 'Mochiy Pop One', sans-serif;
+            color: var(--teacher-color);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .teacher-container {
+            position: relative;
+            width: 220px;
+            height: 280px;
+            margin: 0 auto 20px;
+        }
+        
+        .teacher-avatar {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
+        }
+        
+        .teacher-face {
+            font-size: 6rem;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .teacher-name {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--teacher-color);
+            background-color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            border: 3px solid var(--teacher-color);
+        }
+        
+        .status-meter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .meter-item {
+            background-color: white;
+            padding: 10px 20px;
+            border-radius: 15px;
+            border: 3px solid var(--accent-color);
+            text-align: center;
+            min-width: 120px;
+        }
+        
+        .meter-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--danger-color);
+        }
+        
+        .meter-label {
+            font-size: 1.2rem;
+            color: #555;
+        }
+        
+        /* 整蛊方案区 */
+        .prank-section {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(255, 209, 102, 0.3);
+            border: 5px solid var(--accent-color);
+        }
+        
+        .section-title {
+            font-family: 'Mochiy Pop One', sans-serif;
+            color: var(--accent-color);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+        }
+        
+        .prank-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .prank-button {
+            background-color: white;
+            border-radius: 20px;
+            padding: 25px 20px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border: 4px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .prank-button:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+        
+        .prank-button.active {
+            border-color: var(--danger-color);
+            background-color: #FFF0F3;
+        }
+        
+        .prank-icon {
+            font-size: 3.5rem;
+        }
+        
+        .prank-title {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--teacher-color);
+        }
+        
+        .prank-desc {
+            font-size: 1.2rem;
+            color: #666;
+            text-align: center;
+            line-height: 1.4;
+        }
+        
+        /* 效果展示区 */
+        .effect-section {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(239, 71, 111, 0.3);
+            border: 5px solid var(--danger-color);
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .effect-title {
+            font-family: 'Mochiy Pop One', sans-serif;
+            color: var(--danger-color);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .effect-area {
+            width: 100%;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .effect-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            color: var(--teacher-color);
+            transition: all 0.5s ease;
+        }
+        
+        /* 动画类 */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+        
+        @keyframes jump {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-40px); }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+        
+        @keyframes wobble {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+        
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+        
+        @keyframes rainbow {
+            0% { color: #FF0000; }
+            14% { color: #FF7F00; }
+            28% { color: #FFFF00; }
+            42% { color: #00FF00; }
+            57% { color: #0000FF; }
+            71% { color: #4B0082; }
+            85% { color: #9400D3; }
+            100% { color: #FF0000; }
+        }
+        
+        .shake { animation: shake 0.8s ease; }
+        .jump { animation: jump 0.8s ease; }
+        .spin { animation: spin 1s linear; }
+        .bounce { animation: bounce 0.6s ease; }
+        .wobble { animation: wobble 0.8s ease; }
+        .float { animation: float 3s ease-in-out infinite; }
+        .rainbow { animation: rainbow 3s linear infinite; }
+        
+        /* 装饰元素 */
+        .floating-element {
+            position: fixed;
+            z-index: 1;
+            pointer-events: none;
+            font-size: 2rem;
+            opacity: 0;
+            animation: fadeInOut 4s linear infinite;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .prank-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .teacher-container {
+                width: 180px;
+                height: 230px;
+            }
+            
+            .teacher-face {
+                font-size: 5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 装饰元素 -->
+    <div id="floating-elements"></div>
+    
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>整蛊老白解压乐园</h1>
+            <div class="subtitle">开题报告完成！现在轮到老白了！</div>
+        </header>
+        
+        <!-- 老白状态区 -->
+        <section class="teacher-status">
+            <h2 class="status-title">👨‍🏫 老白当前状态</h2>
+            <div class="teacher-container">
+                <div class="teacher-avatar" id="teacher-avatar">
+                    <div class="teacher-face" id="teacher-face">😐</div>
+                    <div class="teacher-name">老白</div>
+                </div>
+            </div>
+            
+            <div class="status-meter">
+                <div class="meter-item">
+                    <div class="meter-value" id="stress-value">0</div>
+                    <div class="meter-label">压力值</div>
+                </div>
+                <div class="meter-item">
+                    <div class="meter-value" id="fun-value">0</div>
+                    <div class="meter-label">欢乐值</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 整蛊方案区 -->
+        <section class="prank-section">
+            <h2 class="section-title">选择整蛊方案</h2>
+            <div class="prank-buttons">
+                <button class="prank-button" data-prank="shake" data-stress="10" data-fun="20">
+                    <div class="prank-icon">💢</div>
+                    <div class="prank-title">疯狂摇晃</div>
+                    <div class="prank-desc">让老白头晕眼花</div>
+                </button>
+                
+                <button class="prank-button" data-prank="jump" data-stress="15" data-fun="25">
+                    <div class="prank-icon">🤸</div>
+                    <div class="prank-title">蹦极体验</div>
+                    <div class="prank-desc">让老白体验失重感</div>
+                </button>
+                
+                <button class="prank-button" data-prank="spin" data-stress="20" data-fun="30">
+                    <div class="prank-icon">🌀</div>
+                    <div class="prank-title">极速旋转</div>
+                    <div class="prank-desc">把老白转成陀螺</div>
+                </button>
+                
+                <button class="prank-button" data-prank="rainbow" data-stress="5" data-fun="15">
+                    <div class="prank-icon">🌈</div>
+                    <div class="prank-title">彩虹攻击</div>
+                    <div class="prank-desc">给老白加点颜色</div>
+                </button>
+                
+                <button class="prank-button" data-prank="bounce" data-stress="12" data-fun="22">
+                    <div class="prank-icon">🏀</div>
+                    <div class="prank-title">弹性折磨</div>
+                    <div class="prank-desc">把老白当篮球拍</div>
+                </button>
+                
+                <button class="prank-button" data-prank="wobble" data-stress="8" data-fun="18">
+                    <div class="prank-icon">😵</div>
+                    <div class="prank-title">左右摇摆</div>
+                    <div class="prank-desc">让老白找不着北</div>
+                </button>
+            </div>
+        </section>
+        
+        <!-- 效果展示区 -->
+        <section class="effect-section">
+            <h2 class="effect-title">整蛊效果展示</h2>
+            <div class="effect-area">
+                <div class="effect-text" id="effect-text">点击上面的按钮开始整蛊老白！</div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // 状态变量
+        let stressLevel = 0;
+        let funLevel = 0;
+        let activePrank = null;
+        
+        // 获取DOM元素
+        const teacherFace = document.getElementById('teacher-face');
+        const teacherAvatar = document.getElementById('teacher-avatar');
+        const stressValue = document.getElementById('stress-value');
+        const funValue = document.getElementById('fun-value');
+        const effectText = document.getElementById('effect-text');
+        const prankButtons = document.querySelectorAll('.prank-button');
+        
+        // 表情变化映射
+        const faceExpressions = {
+            neutral: '😐',
+            shake: '😵',
+            jump: '😲',
+            spin: '😵‍💫',
+            bounce: '😫',
+            wobble: '🤢',
+            rainbow: '🤪'
+        };
+        
+        // 效果文本映射
+        const effectTexts = {
+            shake: '老白被摇得头晕眼花！',
+            jump: '老白正在体验蹦极的快乐！',
+            spin: '老白变成了人形陀螺！',
+            rainbow: '老白变成了彩虹色！',
+            bounce: '老白被当成篮球拍！',
+            wobble: '老白左右摇摆找不着北！'
+        };
+        
+        // 创建漂浮装饰元素
+        function createFloatingElements() {
+            const container = document.getElementById('floating-elements');
+            const emojis = ['💢', '🌀', '🤸', '🌈', '🏀', '😵', '🤪', '😫'];
+            
+            for (let i = 0; i < 15; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                // 随机属性
+                const left = Math.random() * 100;
+                const size = Math.random() * 30 + 20;
+                const duration = Math.random() * 4 + 3;
+                const delay = Math.random() * 5;
+                
+                element.style.left = left + '%';
+                element.style.fontSize = size + 'px';
+                element.style.animationDelay = delay + 's';
+                element.style.animationDuration = duration + 's';
+                
+                container.appendChild(element);
+            }
+        }
+        
+        // 执行整蛊
+        function executePrank(prankType, stressAdd, funAdd) {
+            // 移除之前的动画类
+            teacherAvatar.classList.remove('shake', 'jump', 'spin', 'bounce', 'wobble', 'float', 'rainbow');
+            teacherFace.classList.remove('rainbow');
+            
+            // 添加新的动画类
+            if (prankType === 'rainbow') {
+                teacherFace.classList.add('rainbow');
+                teacherAvatar.classList.add('float');
+            } else {
+                teacherAvatar.classList.add(prankType);
+            }
+            
+            // 更新表情
+            teacherFace.textContent = faceExpressions[prankType] || faceExpressions.neutral;
+            
+            // 更新数值
+            stressLevel += stressAdd;
+            funLevel += funAdd;
+            
+            // 限制最大值
+            stressLevel = Math.min(stressLevel, 100);
+            funLevel = Math.min(funLevel, 100);
+            
+            // 更新显示
+            stressValue.textContent = stressLevel;
+            funValue.textContent = funLevel;
+            
+            // 更新效果文本
+            effectText.textContent = effectTexts[prankType];
+            
+            // 根据压力值改变背景色
+            updateBackgroundColor();
+            
+            // 创建特效元素
+            createPrankEffects(prankType);
+            
+            // 播放音效（模拟）
+            playSoundEffect(prankType);
+            
+            // 更新按钮状态
+            updateButtonStates(prankType);
+        }
+        
+        // 根据压力值改变背景色
+        function updateBackgroundColor() {
+            const intensity = stressLevel / 100;
+            const red = Math.floor(255 * intensity);
+            const green = Math.floor(255 * (1 - intensity));
+            const blue = Math.floor(200 * (1 - intensity));
+            
+            document.body.style.backgroundColor = `rgb(${red}, ${green}, ${blue})`;
+            
+            // 如果压力值很高，添加震动效果
+            if (stressLevel > 70) {
+                document.body.style.animation = 'shake 0.5s ease';
+                setTimeout(() => {
+                    document.body.style.animation = '';
+                }, 500);
+            }
+        }
+        
+        // 创建整蛊特效元素
+        function createPrankEffects(prankType) {
+            const container = document.getElementById('floating-elements');
+            const effectEmojis = {
+                shake: ['💢', '💥', '⚠️'],
+                jump: ['⬆️', '💨', '🚀'],
+                spin: ['🌀', '🌪️', '⚡'],
+                rainbow: ['🌈', '🎨', '✨'],
+                bounce: ['🏀', '🔴', '🟡'],
+                wobble: ['↔️', '🔄', '💫']
+            };
+            
+            const emojis = effectEmojis[prankType] || ['💥'];
+            
+            for (let i = 0; i < 5; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                // 随机属性
+                const left = Math.random() * 100;
+                const size = Math.random() * 40 + 30;
+                const duration = Math.random() * 2 + 1;
+                
+                element.style.left = left + '%';
+                element.style.fontSize = size + 'px';
+                element.style.animationDuration = duration + 's';
+                element.style.animationDelay = '0s';
+                
+                container.appendChild(element);
+                
+                // 自动移除
+                setTimeout(() => {
+                    if (element.parentNode) {
+                        element.parentNode.removeChild(element);
+                    }
+                }, duration * 1000);
+            }
+        }
+        
+        // 播放音效（模拟）
+        function playSoundEffect(prankType) {
+            // 这里我们模拟音效，实际可以添加真实音效文件
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            
+            // 创建不同的音效
+            let frequency = 200;
+            let duration = 0.5;
+            
+            switch(prankType) {
+                case 'shake': frequency = 150; duration = 0.8; break;
+                case 'jump': frequency = 300; duration = 0.3; break;
+                case 'spin': frequency = 500; duration = 1.0; break;
+                case 'bounce': frequency = 100; duration = 0.2; break;
+                case 'wobble': frequency = 250; duration = 0.6; break;
+                case 'rainbow': frequency = 600; duration = 0.4; break;
+            }
+            
+            // 创建音效
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = frequency;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration);
+        }
+        
+        // 更新按钮状态
+        function updateButtonStates(selectedPrank) {
+            prankButtons.forEach(button => {
+                if (button.dataset.prank === selectedPrank) {
+                    button.classList.add('active');
+                    
+                    // 3秒后移除active状态
+                    setTimeout(() => {
+                        button.classList.remove('active');
+                    }, 3000);
+                }
+            });
+        }
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            createFloatingElements();
+            
+            // 为每个整蛊按钮添加点击事件
+            prankButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const prankType = this.dataset.prank;
+                    const stressAdd = parseInt(this.dataset.stress);
+                    const funAdd = parseInt(this.dataset.fun);
+                    
+                    executePrank(prankType, stressAdd, funAdd);
+                });
+            });
+            
+            // 添加随机自动整蛊
+            setInterval(() => {
+                if (Math.random() > 0.7 && stressLevel < 80) {
+                    const randomIndex = Math.floor(Math.random() * prankButtons.length);
+                    const randomButton = prankButtons[randomIndex];
+                    
+                    randomButton.click();
+                }
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
